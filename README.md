@@ -5,6 +5,9 @@ A fearless-draft planning board for League of Legends coaches.
 Built for the **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026** — Category 2
 (League of Legends Macro Scouting & Draft Management System).
 
+**Live demo:** https://gyanfelixekow5-dotcom.github.io/draftlab/
+**Source:** https://github.com/gyanfelixekow5-dotcom/draftlab
+
 > Status: working board. Draft engine, fearless lockout, champion pool and
 > series state are implemented and tested (37 unit tests). Verified in-browser:
 > completing game 1 of a Bo3 locks exactly 10 champions for game 2, each badged
@@ -103,6 +106,21 @@ replayed against real series, and reused by an ingest script.
 - [ ] Export the series as text/image for the coach's notes
 - [ ] Ingest pipeline: aggregated pick/ban rates at full scale (745 series)
 - [ ] Deploy + demo video
+
+## Deploying
+
+The app is a static SPA with no backend — state lives in `localStorage`.
+
+Live site is served from the `gh-pages` branch by GitHub Pages:
+
+```bash
+npm run build
+# copy dist/ to a clean gh-pages branch and force-push
+```
+
+`vite.config.ts` sets `base: './'` so assets resolve correctly under the
+`/<repo>/` subpath. `.nojekyll` is included so GitHub Pages serves the `assets/`
+directory as-is.
 
 ## License
 
