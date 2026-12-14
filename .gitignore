@@ -1,0 +1,54 @@
+# ─── Sky's The Limit 2026 hackathon data (GRID / Cloud9) ───────────────────
+# Licensed PROPRIETARY. Must never be committed or pushed, even to a private
+# repo. Deleting it later does not help: git history keeps every blob.
+stl-hackathon-2026-grid-starter/
+*.zst
+*.jsonl
+# Decompressed copies and derived extracts that CONTAIN the data:
+*.parquet
+*.sqlite
+*.duckdb
+*.feather
+*.arrow
+/raw/
+/data-raw/
+
+# NOTE: small AGGREGATE results (pick rates, ban rates, counts) are allowed
+# and are what your app should ship. Put those in /public/data/ deliberately.
+
+# ─── Node / Vite ──────────────────────────────────────────────────────────
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ─── Editors & OS ─────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# ─── JetBrains: commit THESE, they are your hackathon evidence ────────────
+# .idea/  -> intentionally NOT ignored, judges want to see JetBrains usage
+# .junie/ -> intentionally NOT ignored
+# .air/   -> intentionally NOT ignored
+# Only exclude machine-specific noise:
+.idea/workspace.xml
+.idea/usage.statistics.xml
+.idea/shelf/
+.idea/httpRequests/
+
+# ─── Environment ──────────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
