@@ -28,10 +28,17 @@ export function ChampionPool({ locked, used, currentSide, disabled, onPick }: Ch
   return (
     <aside className="pool">
       <div className="pool-head">
+        <div className="pool-title-row">
+          <div>
+            <p className="eyebrow">Champion Pool</p>
+            <h2 className="pool-title">Pick or ban a champion</h2>
+          </div>
+          <span className="pill">{visible.length} shown</span>
+        </div>
         <input
           className="search"
           type="search"
-          placeholder="Search champion..."
+          placeholder="Search champions..."
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           aria-label="Search champions"
@@ -40,10 +47,10 @@ export function ChampionPool({ locked, used, currentSide, disabled, onPick }: Ch
           {currentSide ? (
             <>
               <span className={`dot ${currentSide}`} />
-              <strong>{currentSide}</strong> to act
+              <strong className={currentSide}>{currentSide}</strong> to act
             </>
           ) : (
-            <span className="muted">draft complete</span>
+            <span className="muted">Start a game to draft</span>
           )}
           <span className="muted">· {availableCount} available</span>
         </div>
@@ -60,15 +67,17 @@ export function ChampionPool({ locked, used, currentSide, disabled, onPick }: Ch
         ))}
       </div>
 
-      <div className="grid">
+      <div className="grid" aria-label="Champion grid">
         {visible.map((c) => {
           const lock = locked.get(c.id);
           const isUsed = used.has(c.id);
           const bad = isUsed || Boolean(lock);
+          const status = isUsed ? 'used' : lock ? 'locked' : 'open';
           return (
             <button
               key={c.id}
-              className={bad ? 'champ bad' : 'champ'}
+              type="button"
+              className={`champ ${status} ${disabled ? 'idle' : ''}`}
               disabled={disabled || bad}
               onClick={() => onPick(c.id)}
               title={
@@ -80,11 +89,11 @@ export function ChampionPool({ locked, used, currentSide, disabled, onPick }: Ch
               }
             >
               <span className="champ-name">{c.name}</span>
-              {lock && <span className="champ-lock">{lock.gameNumber}</span>}
+              {lock && <span className="champ-lock" aria-label={`Locked in game ${lock.gameNumber}`}>{lock.gameNumber}</span>}
             </button>
           );
         })}
-        {visible.length === 0 && <p className="muted">no champions match</p>}
+        {visible.length === 0 && <p className="muted empty">No champions match that filter.</p>}
       </div>
     </aside>
   );
