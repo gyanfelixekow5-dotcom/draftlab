@@ -203,10 +203,10 @@ input, select { font: inherit; color: inherit; }
   display: flex;
   gap: 6px;
   flex-wrap: wrap;
+  align-items: center;
   padding: 10px 14px;
   border-bottom: 1px solid var(--line);
-  max-height: 118px;
-  overflow: auto;
+  overflow: visible;
 }
 .tag {
   background: rgba(255,255,255,0.02);
